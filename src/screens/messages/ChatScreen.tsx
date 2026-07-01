@@ -7,7 +7,8 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { Text, TextInput, Icon, Avatar } from 'react-native-paper';
+import { Text, TextInput, Avatar } from 'react-native-paper';
+import Icon from '../../components/AppIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme as useAppTheme } from '../../theme';
 

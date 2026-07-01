@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { Text, Avatar, Button, Switch, Icon } from 'react-native-paper';
+import { Text, Avatar, Button, Switch } from 'react-native-paper';
+import Icon from '../../components/AppIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme as useAppTheme } from '../../theme';
 import { useAuthContext } from '../../context/AuthContext';

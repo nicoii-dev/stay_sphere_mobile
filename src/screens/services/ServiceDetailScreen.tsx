@@ -5,7 +5,8 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
-import { Text, Button, Icon, Divider } from 'react-native-paper';
+import { Text, Button, Divider } from 'react-native-paper';
+import Icon from '../../components/AppIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme as useAppTheme } from '../../theme';
 
