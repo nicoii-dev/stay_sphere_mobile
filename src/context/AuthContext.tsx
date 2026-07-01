@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { storage } from '../hooks/useStorage';
 import { User } from '../types';
 import { getToken, clearTokens } from '../services/api';
 
@@ -21,28 +21,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    (async () => {
-      const token = await getToken();
-      if (token) {
-        setIsAuthenticated(true);
-        const userData = await AsyncStorage.getItem(STORAGE_KEY_USER);
-        if (userData) {
-          setUser(JSON.parse(userData));
-        }
+    const token = getToken();
+    if (token) {
+      setIsAuthenticated(true);
+      const userData = storage.getString(STORAGE_KEY_USER);
+      if (userData) {
+        setUser(JSON.parse(userData));
       }
-      setIsLoading(false);
-    })();
+    }
+    setIsLoading(false);
   }, []);
 
   const loginSuccess = useCallback(async (userData: User) => {
     setUser(userData);
     setIsAuthenticated(true);
-    await AsyncStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userData));
+    storage.set(STORAGE_KEY_USER, JSON.stringify(userData));
   }, []);
 
   const logout = useCallback(async () => {
-    await clearTokens();
-    await AsyncStorage.removeItem(STORAGE_KEY_USER);
+    clearTokens();
+    storage.remove(STORAGE_KEY_USER);
     setUser(null);
     setIsAuthenticated(false);
   }, []);

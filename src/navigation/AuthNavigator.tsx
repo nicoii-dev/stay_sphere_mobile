@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
+import { storage } from '../hooks/useStorage';
 import OnboardingScreen from '../screens/auth/OnboardingScreen';
 import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import VerifyEmailScreen from '../screens/auth/VerifyEmailScreen';
 import ResetPasswordScreen from '../screens/auth/ResetPasswordScreen';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const ONBOARDING_KEY = '@stay_sphere_onboarding_complete';
 
@@ -14,8 +14,8 @@ type AuthFlow = 'onboarding' | 'login' | 'register' | 'forgotPassword' | 'verify
 export default function AuthNavigator() {
   const [flow, setFlow] = useState<AuthFlow>('onboarding');
 
-  const handleOnboardingComplete = async () => {
-    await AsyncStorage.setItem(ONBOARDING_KEY, 'true');
+  const handleOnboardingComplete = () => {
+    storage.set(ONBOARDING_KEY, 'true');
     setFlow('login');
   };
 
